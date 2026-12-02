@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse</title>
+  <meta name="description" content="Three free tools that show how well Chicago is serving its people: neighborhoods, rental buildings and public schools." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Same palette and font as the three Pulse apps, so the suite reads as one product. */
+    :root {
+      --bg: #152b12; --card: #1f3215; --border: #4b5224; --text: #f7f2e4; --muted: #b3a768;
+      --accent: #f3db91; --accent-dark: #ae7465; --accent-soft: #2d3d1a;
+      color-scheme: dark;
+      font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 48px; }
+    header { display: flex; align-items: center; gap: 12px; }
+    header img { width: 40px; height: 40px; }
+    .brand { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+
+    .hero { padding: 48px 0 36px; max-width: 720px; }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    .lede { margin: 0; font-size: 1.15rem; color: var(--text); }
+    .lede + .lede { margin-top: 8px; color: var(--muted); }
+
+    .apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .app a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      color: var(--text); text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; }
+    .app a:hover { border-color: var(--accent); background: #24391a; }
+    .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent); }
+    .icon svg { width: 26px; height: 26px; }
+    .tag { margin: 4px 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    h2 { margin: 0; font-size: 1.4rem; }
+    .q { margin: 0; font-size: 1.05rem; }
+    .app ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); }
+    .app li { margin: 2px 0; }
+    .go { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 700; }
+    .go svg { width: 18px; height: 18px; transition: transform 150ms ease; }
+    .app a:hover .go svg { transform: translateX(3px); }
+
+    .how { margin-top: 40px; padding: 24px; border: 1px solid var(--border); border-radius: 14px; }
+    .how h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .how p { margin: 6px 0; color: var(--muted); }
+    .how strong { color: var(--text); }
+
+    footer { margin-top: 32px; font-size: 0.9rem; color: var(--muted); }
+    footer p { margin: 4px 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 520px) {
+      .wrap { padding-top: 20px; }
+      .hero { padding: 32px 0 24px; }
+      .app a { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="./favicon.svg" alt="" />
+      <p class="brand">Pulse</p>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>One city. Different people. Same Pulse?</h1>
+        <p class="lede">Three free tools that show how well Chicago is serving the people who live here, built from the city's own public data.</p>
+        <p class="lede">Pick the question you're asking.</p>
+      </section>
+
+      <ul class="apps">
+        <li class="app">
+          <a href="https://firelordray.github.io/city-scorecard/">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <p class="tag">Neighborhoods</p>
+            <h2>Pulse</h2>
+            <p class="q">How well is the city serving my neighborhood?</p>
+            <ul>
+              <li>All 77 community areas graded A to F</li>
+              <li>How fast 311 answers, and who waits longer</li>
+              <li>Free and low-cost clinics near you</li>
+            </ul>
+            <span class="go">Open Pulse <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </li>
+        <li class="app">
+          <a href="https://firelordray.github.io/pulse-rent/">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+            </span>
+            <p class="tag">Buildings</p>
+            <h2>Pulse Rent</h2>
+            <p class="q">Is this building safe to rent?</p>
+            <ul>
+              <li>Open and past code violations</li>
+              <li>311 building complaints</li>
+              <li>Scofflaw list and affordable housing checks</li>
+            </ul>
+            <span class="go">Open Pulse Rent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </li>
+        <li class="app">
+          <a href="https://firelordray.github.io/pulse-schools/">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+            </span>
+            <p class="tag">Schools</p>
+            <h2>Pulse Schools</h2>
+            <p class="q">Which public schools beat the odds?</p>
+            <ul>
+              <li>Attendance, SAT and graduation by school</li>
+              <li>Compared with schools serving similar students</li>
+              <li>Find the schools near an address</li>
+            </ul>
+            <span class="go">Open Pulse Schools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </li>
+      </ul>
+
+      <section class="how">
+        <h2>How Pulse works</h2>
+        <p><strong>Public data only.</strong> Everything comes from the City of Chicago Data Portal, Chicago Public Schools, the U.S. Census and federal health center listings.</p>
+        <p><strong>Your address stays yours.</strong> Addresses are only used to find a spot on the map and are never saved.</p>
+        <p><strong>Grades rate the service, not the people.</strong> A low grade means the city is falling short there, not the neighborhood or school community.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Pulse is an independent project by FireLordRay. It is not affiliated with the City of Chicago or CPS.</p>
+      <p><a href="https://github.com/FIreLordRay">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>
